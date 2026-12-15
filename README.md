@@ -1,9 +1,20 @@
 # Lectern
 
+[![CI](https://github.com/nomadd3v/lectern/actions/workflows/ci.yml/badge.svg)](https://github.com/nomadd3v/lectern/actions/workflows/ci.yml)
+
 A multi-tenant learning management system for small seminaries, Bible colleges and
 church training programmes. This repository is a sanitized portfolio copy: all
 institution names, people, contact details and credentials are placeholders
 ("Example Seminary", `example.edu`, sandbox payment keys).
+
+## Screenshots
+
+Captured from the local demo stack below, with synthetic seed data only.
+
+| | |
+|---|---|
+| ![Admin dashboard](docs/screenshots/dashboard.png) | ![Course overview](docs/screenshots/course.png) |
+| ![Lesson view](docs/screenshots/lesson.png) | ![User management](docs/screenshots/users.png) |
 
 ## What it does
 
@@ -26,17 +37,33 @@ Supabase (auth, Postgres with RLS, Storage) · Lexical editor · Resend · Vites
 
 ## Run it
 
+### Local demo (no Supabase account needed)
+
+Needs Docker, Node 20+ and `psql`. This starts Postgres, auth and the REST API locally
+(loopback only, throwaway credentials), applies all migrations and seeds synthetic people
+and two courses.
+
 ```bash
 npm install
-cp .env.example .env.local     # fill in a Supabase project's URL, anon key and service key
-npm run dev                    # http://localhost:3000
+node demo/keys.mjs > demo/.env                       # random JWT secret + signed demo keys
+echo "DEMO_API_PORT=54380" >> demo/.env; echo "DEMO_DB_PORT=54422" >> demo/.env; echo "DEMO_APP_PORT=3000" >> demo/.env
+docker compose -f docker-compose.demo.yml --env-file demo/.env up -d
+bash demo/seed.sh                                     # prints the env and sign-in details
 ```
 
-Apply `supabase/migrations/*.sql` in order to an empty Supabase project, then seed demo
-data with `node scripts/seed-demo-course.mjs` and `scripts/seed-demo-community.mjs`
-(synthetic people only; both refuse to run against a hosted project unless forced).
-With `AI_PROVIDER=simulated` no AI key is needed, and with no `PAYARC_MERCHANT_KEY`
-the payment screens degrade gracefully.
+`demo/seed.sh` ends by printing the `npm run dev` command with the right environment;
+sign in at http://localhost:3000/login. With `AI_PROVIDER=simulated` no AI key is needed, and
+with no `PAYARC_MERCHANT_KEY` the payment screens degrade gracefully.
+`docker compose -f docker-compose.demo.yml --env-file demo/.env down -v` removes everything.
+
+### Your own Supabase project
+
+```bash
+cp .env.example .env.local     # fill in the project's URL, anon key and service key
+```
+
+Apply `supabase/migrations/*.sql` in order to an empty project, then `npm run dev`.
+The seed scripts (`scripts/seed-*.mjs`) refuse to run against anything but a local stack.
 
 Checks: `npm run typecheck` · `npm run lint` · `npm test` · `npm run build`.
 
@@ -46,6 +73,14 @@ Checks: `npm run typecheck` · `npm run lint` · `npm test` · `npm run build`.
 - `lib/` domain logic, server actions (`lib/actions`), AI, ingestion, billing, tenancy
 - `supabase/migrations` schema + RLS (with a test per late migration) · `supabase/rollback`
 - `scripts/` seed and verification scripts · `docs/` decisions (ADRs), business rules, API notes
+
+## Security notes
+
+Row-level security on every table, zod-validated server actions that re-check the caller's role,
+a Content-Security-Policy and the usual headers (`lib/csp.ts`, `next.config.ts`), a per-IP and
+per-account sign-in throttle (`lib/actions/auth.ts`), constant-time secret comparison on the cron and
+webhook routes. Known limitations: the CSP keeps `'unsafe-inline'` for scripts (Next's bootstrap), and the
+link-title fetcher has a documented DNS-rebinding window (staff-only).
 
 ## Licence
 

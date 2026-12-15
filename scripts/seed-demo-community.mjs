@@ -1,3 +1,5 @@
+// Optional extra, not run by demo/seed.sh: it also needs a "BIB 201" course with three quizzes, which
+// scripts/seed-demo-course.mjs does not create, and stops with an error without it.
 // Demo seeding: a realistic student community across lifecycle stages, plus a
 // historic cohort (Spring 2026 — completed, graded, certificated) and a
 // current one (Summer 2026 — in flight). Additive-only (ADR-002 safe);
@@ -88,7 +90,7 @@ const ids = Object.fromEntries(
 const byName = (n) => ids[STUDENTS.find((s) => s.name === n).email];
 
 const [instructor] = await sql(
-  `select id from lectern.profiles where email = 'instructor@example.test'`
+  `select id from lectern.profiles where email = 'lms-instructor-test@example.test'`
 );
 const courses = Object.fromEntries(
   (

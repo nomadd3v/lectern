@@ -1,0 +1,65 @@
+# Lectern local demo: Postgres + GoTrue + PostgREST behind one gateway, loopback only.
+#   node demo/keys.mjs > demo/.env
+#   docker compose -f docker-compose.demo.yml --env-file demo/.env up -d
+#   bash demo/seed.sh            # synthetic people and courses
+#   npm run dev                  # with the env printed by demo/seed.sh
+# Ports publish on 127.0.0.1 only. Every credential is a local throwaway.
+name: lectern-demo
+services:
+  db:
+    image: public.ecr.aws/supabase/postgres:17.11.0.002
+    environment:
+      POSTGRES_PASSWORD: postgres
+      JWT_SECRET: ${JWT_SECRET}
+    ports: ["127.0.0.1:${DEMO_DB_PORT:-54422}:5432"]
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./demo/db-init/00-roles.sql:/docker-entrypoint-initdb.d/zz-00-roles.sql:ro
+      - ./demo/db-init/01-storage-stub.sql:/docker-entrypoint-initdb.d/zz-01-storage-stub.sql:ro
+      - ./demo/db-init/02-auth-uid.sql:/docker-entrypoint-initdb.d/zz-02-auth-uid.sql:ro
+      - ./demo/db-init/10-migrate.sh:/docker-entrypoint-initdb.d/zz-10-migrate.sh:ro
+      - ./supabase/migrations:/migrations:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -h localhost"]
+      interval: 5s
+      retries: 40
+  auth:
+    image: public.ecr.aws/supabase/gotrue:v2.197.0
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      PORT: 9999
+      API_EXTERNAL_URL: http://localhost:${DEMO_API_PORT:-54380}
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:postgres@db:5432/postgres
+      GOTRUE_SITE_URL: http://localhost:${DEMO_APP_PORT:-3480}
+      GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      GOTRUE_JWT_EXP: 3600
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+  rest:
+    image: public.ecr.aws/supabase/postgrest:v16.4
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      PGRST_DB_URI: postgres://authenticator:postgres@db:5432/postgres
+      PGRST_DB_SCHEMAS: lectern,public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET}
+      PGRST_DB_USE_LEGACY_GUCS: "false"
+  gateway:
+    image: public.ecr.aws/nginx/nginx:1.27-alpine
+    depends_on: [auth, rest]
+    ports: ["127.0.0.1:${DEMO_API_PORT:-54380}:8000"]
+    volumes:
+      - ./demo/gateway.nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./demo/proxy-headers.conf:/etc/nginx/lectern-proxy-headers.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://localhost:8000/gateway-health && wget -q -O- http://rest:3000/ >/dev/null && wget -q -O- http://auth:9999/health >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+volumes:
+  db-data:

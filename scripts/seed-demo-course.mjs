@@ -1,22 +1,37 @@
-// Seed rich "template" demo content so the app can be explored fully.
-// User-requested (2026-07-11): full-send seminary courses with real markdown
-// lessons, a graded assignment, an auto-graded quiz (answers wired into the
-// staff-only quiz_answers table), discussions, and a populated roster/gradebook.
+// Seed rich demo content so the app can be explored fully: two seminary courses with real
+// markdown lessons, a graded assignment, an auto-graded quiz (answers wired into the staff-only
+// quiz_answers table), discussions, and a populated roster/gradebook. All people are synthetic.
 //
-// Runs as the postgres role via the management API, so it bypasses RLS and can
-// write quiz_answers + a pre-graded submission directly. Idempotent: it deletes
-// any prior copy of these two courses (by title) before re-inserting.
+// Runs as a superuser, so it bypasses RLS and can write quiz_answers and a pre-graded submission
+// directly. Idempotent: it deletes any prior copy of these two courses (by title) before re-inserting.
+// Needs the accounts from scripts/seed-test-users.mjs to exist first (demo/seed.sh runs both).
 //
-//   node --env-file=.env.local scripts/seed-demo-course.mjs
-//   # or: direnv exec. node scripts/seed-demo-course.mjs   (uses SUPABASE_ACCESS_TOKEN)
+//   SEED_DB_URL=postgresql://supabase_admin:postgres@127.0.0.1:54422/postgres node scripts/seed-demo-course.mjs
+// Local stack only. Set SEED_DB_URL to a LOCAL Postgres (the demo compose stack); SQL runs through psql.
+// (A hosted project is reached through the Supabase management API instead: SUPABASE_PROJECT_REF +
+// SUPABASE_ACCESS_TOKEN, kept for the maintainers' own environment.)
+import { execFileSync } from "node:child_process";
+import { isLocalUrl } from "./lib/seed-guard.mjs";
+
 const PROJECT_REF = process.env.SUPABASE_PROJECT_REF;
 const token = process.env.SUPABASE_ACCESS_TOKEN;
-if (!token) {
-  console.error("SUPABASE_ACCESS_TOKEN not set (run via direnv exec . …)");
+const DB_URL = process.env.SEED_DB_URL;
+if (DB_URL && !isLocalUrl(DB_URL.replace(/^postgres(ql)?:/, "http:"))) {
+  console.error("Refusing to run: SEED_DB_URL must point at a local Postgres.");
+  process.exit(1);
+}
+if (!DB_URL && !token) {
+  console.error("Set SEED_DB_URL (local stack) or SUPABASE_ACCESS_TOKEN + SUPABASE_PROJECT_REF.");
   process.exit(1);
 }
 
 async function runSql(query) {
+  if (DB_URL) {
+    return execFileSync("psql", [DB_URL, "-X", "-A", "-t", "-v", "ON_ERROR_STOP=1"], {
+      input: query,
+      encoding: "utf8",
+    });
+  }
   const res = await fetch(
     `https://api.supabase.com/v1/projects/${PROJECT_REF}/database/query`,
     {
@@ -52,7 +67,7 @@ declare
   v_correct uuid;
   v_thread uuid;
 begin
-  select id into v_instr   from lectern.profiles where email = 'instructor@example.test';
+  select id into v_instr   from lectern.profiles where email = 'lms-instructor-test@example.test';
   select id into v_student from lectern.profiles where email = 'lms-student-test@example.test';
   if v_instr is null then raise exception 'instructor profile not found'; end if;
 
@@ -457,6 +472,7 @@ Hold all three and you are on the ancient road. Drop any one and you fall into a
     on conflict (course_id, student_id) do nothing;
   end if;
 
+
 end
 $do$;
 `;
@@ -467,7 +483,7 @@ await runSql(seed);
 const summary = await runSql(`
   select
     (select count(*) from lectern.courses where instructor_id =
-        (select id from lectern.profiles where email='instructor@example.test')) as courses_owned,
+        (select id from lectern.profiles where email='lms-instructor-test@example.test')) as courses_owned,
     (select count(*) from lectern.lessons l join lectern.courses c on c.id=l.course_id
         where c.title like 'BIB 101%') as bib101_lessons,
     (select count(*) from lectern.quiz_questions qq join lectern.quizzes q on q.id=qq.quiz_id
@@ -478,4 +494,4 @@ const summary = await runSql(`
     (select count(*) from lectern.discussion_threads t join lectern.courses c on c.id=t.course_id
         where c.title like 'BIB 101%') as threads;
 `);
-console.log("Done:", JSON.stringify(summary[0] ?? summary));
+console.log("Done:", typeof summary === "string" ? summary.trim() : JSON.stringify(summary[0] ?? summary));
