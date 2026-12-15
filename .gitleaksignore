@@ -1,0 +1,2 @@
+# False positive: an empty DRIP_UNSUB_SECRET= placeholder with a trailing comment (fixed at HEAD).
+75f7b7d48e4a96ea6ac3150272a403e12e506f67:.env.example:generic-api-key:20
