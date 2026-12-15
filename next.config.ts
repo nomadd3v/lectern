@@ -1,13 +1,17 @@
 import type { NextConfig } from "next";
+import { buildCsp } from "./lib/csp";
 
-// Baseline security headers. No CSP yet: lessons embed
-// YouTube, billing loads PayArc, and the app is behind a login, so a CSP can't be
-// verified end to end from outside. 
+// Baseline security headers plus a Content-Security-Policy (lib/csp.ts). Set
+// CSP_MODE=report-only to log violations instead of blocking while trying a new embed.
 const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  {
+    key: process.env.CSP_MODE === "report-only" ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy",
+    value: buildCsp({ supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL, dev: process.env.NODE_ENV !== "production" }),
+  },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), usb=()" },
 ];
 

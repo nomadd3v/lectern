@@ -8,6 +8,8 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { safeInternalPath } from "@/lib/safe-redirect";
 import { getTenant } from "@/lib/tenant";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { createHash } from "node:crypto";
 
 export type FormState = { error: string } | null;
 
@@ -54,7 +56,8 @@ export async function signUp(
       emailRedirectTo: `${origin}/auth/confirm`,
     },
   });
-  if (error) return { error: error.message };
+  // Generic text: the provider's message can reveal whether an address is registered.
+  if (error) return { error: "We could not create that account. Check your details or try signing in." };
   redirect("/pending");
 }
 
@@ -62,6 +65,10 @@ const signInSchema = z.object({
   email: z.email("Please enter a valid email"),
   password: z.string().min(1, "Please enter your password"),
 });
+
+/** Sign-in attempts allowed per client IP and per account, per 15 minutes. */
+const SIGNIN_IP_LIMIT = { limit: 20, windowSeconds: 900 };
+const SIGNIN_EMAIL_LIMIT = { limit: 8, windowSeconds: 900 };
 
 export async function signIn(
   _prev: FormState,
@@ -74,6 +81,17 @@ export async function signIn(
   if (!parsed.success) {
     return { error: parsed.error.issues[0].message };
   }
+
+  // App-level throttle on top of the auth provider's own limits: a per-IP cap stops
+  // one client spraying many accounts, a per-email cap stops a distributed guess at
+  // one account. Fail-open when the counter is unreachable so an outage cannot lock
+  // everyone out; the provider limits still apply then.
+  const ip = clientIp(await headers());
+  const emailKey = createHash("sha256").update(parsed.data.email.toLowerCase()).digest("hex").slice(0, 32);
+  const allowed =
+    (await rateLimit(`signin:ip:${ip}`, SIGNIN_IP_LIMIT)) &&
+    (await rateLimit(`signin:email:${emailKey}`, SIGNIN_EMAIL_LIMIT));
+  if (!allowed) return { error: "Too many sign-in attempts. Please wait a few minutes and try again." };
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
