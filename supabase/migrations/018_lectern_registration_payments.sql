@@ -1,8 +1,8 @@
 -- 018_lectern_registration_payments.sql
 -- Payment records for the registration fee + tuition plans (ADR-012). Payments
 -- settle via PayArc HOSTED CHECKOUT or the embedded-fields rail — embedded was
--- blocked when this migration was written, but PayArc resolved the support ticket (a
--- missed account configuration on their side) and direct tokenization has worked
+-- blocked when this migration was written, but PayArc fixed a sandbox
+-- account configuration issue and direct tokenization has worked
 -- since 2026-07-28 (tokenize/authorize/capture/refund confirmed live). For the
 -- hosted rail a row is created 'pending' when checkout starts and flipped to
 -- 'paid' ONLY by the server after an authenticated re-fetch of the order from

@@ -39,8 +39,8 @@ const PAYARC_SDK_URL =
   process.env.NEXT_PUBLIC_PAYARC_SDK_URL ??
   "https://testportal.payarc.net/js/iframeprocess.js";
 // Stopgap until PayArc certifies the checkout (processor certification): when set, the
-// payment buttons are paused and a note links out to this form (the church's Subsplash giving
-// page). Remove the env var to restore PayArc.
+// payment buttons are paused and a note links out to this form (an external giving
+// platform's page). Remove the env var to restore PayArc.
 // NOTE: payments made there do NOT reconcile into registration_payments.
 const PAYMENT_FALLBACK_URL = process.env.NEXT_PUBLIC_PAYMENT_FALLBACK_URL ?? "";
 

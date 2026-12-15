@@ -504,7 +504,7 @@ export async function reversePayment(paymentId: string): Promise<ReversalResult>
 }
 
 // ── admin: record a payment collected outside PayArc ─────────────────────────
-// Example sometimes collects by cash or check (and via Subsplash while the PayArc rail is
+// Example sometimes collects by cash or check (and via an external giving platform while the PayArc rail is
 // dark). Those payments can never reconcile themselves, so without this the portal shows
 // every paying student as unpaid forever, and staff have no roster of who has settled.
 //

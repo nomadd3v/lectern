@@ -144,11 +144,11 @@ export async function createHostedOrder(input: {
  * no re-fetch needed to trust it.
  *
  * ⚠ The hosted-fields token field (`token_id`) and the charge success shape are
- * still coded defensively here. Tokenization itself is no longer blocked — PayArc
- * resolved the support ticket (missed account configuration on their side) and the
+ * still coded defensively here. Tokenization itself is no longer blocked — the
+ * sandbox account configuration was corrected and the
  * tokenize → authorize → capture → refund lifecycle has been confirmed live in
  * our sandbox since 2026-07-28; re-verify these shapes against a live 200 from
- * the church's own merchant before go-live.
+ * a production merchant before go-live.
  */
 /**
  * PayArc's AVS pass/block rule (`avs_parameters`, 1–6). Sending ANY value turns

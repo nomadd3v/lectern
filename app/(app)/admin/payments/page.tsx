@@ -38,7 +38,7 @@ export const metadata = { title: "Payments" };
 /**
  * Who has paid — including the money that never touches PayArc.
  *
- * Cash, check and Subsplash payments never touch PayArc and cannot write back into
+ * Cash, check and external giving-platform payments never touch PayArc and cannot write back into
  * this schema. Without a way to record them the portal reports every paying
  * student as unpaid, so this page is the reconciliation surface: the per-course
  * roster (tier, plan, installments paid) on top, the recorder below. Admin-only —
@@ -145,7 +145,7 @@ export default async function AdminPaymentsPage(): Promise<React.ReactElement> {
           <>
             Who has paid for each course, by tier (Live or Recorded) and plan
             (in full or four installments). Payments taken by cash, check or
-            Subsplash don&rsquo;t appear here on their own &mdash; record them
+            an external giving platform don&rsquo;t appear here on their own &mdash; record them
             below so the roster is true.
           </>
         }
@@ -537,7 +537,7 @@ export default async function AdminPaymentsPage(): Promise<React.ReactElement> {
                 <Input
                   id="reference"
                   name="reference"
-                  placeholder="Subsplash #12345, check 1041, cash…"
+                  placeholder="Giving platform #12345, check 1041, cash…"
                   maxLength={120}
                 />
               </div>

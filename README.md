@@ -4,8 +4,9 @@
 
 A multi-tenant learning management system for small seminaries, Bible colleges and
 church training programmes. This repository is a sanitized portfolio copy: all
-institution names, people, contact details and credentials are placeholders
-("Example Seminary", `example.edu`, sandbox payment keys).
+institution names, people and contact details in the screenshots, seed data and
+fixtures are placeholders ("Example Seminary", `example.edu`, sandbox payment keys).
+The code integrates PayArc, a real payment processor.
 
 ## Screenshots
 

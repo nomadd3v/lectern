@@ -7,7 +7,7 @@
  * set up in QuickBooks:
  *
  *   debit  where the money is      Undeposited Funds (student-paid: card, cash,
- *                                  check, Subsplash) — or the scholarship fund
+ *                                  check, external giving platform) — or the scholarship fund
  *                                  account when Example paid (funded_by)
  *   credit what it was for         tuition income (registration income only for retired legacy rows)
  *

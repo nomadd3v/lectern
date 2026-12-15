@@ -63,7 +63,7 @@ export function BillingPayments({
 }: {
   clientId: string;
   sdkUrl: string;
-  /** When set, online payment is paused in favour of this external form (Subsplash stopgap). */
+  /** When set, online payment is paused in favour of this external form (external giving-platform stopgap). */
   fallbackUrl: string;
   courses: CheckoutItem[];
 }): React.ReactElement {

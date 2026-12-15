@@ -99,12 +99,12 @@ export async function sendApplicationAccepted(to: string, name: string): Promise
   });
 }
 
-// Follows /billing: while the Subsplash fallback env var is set, link out to it;
+// Follows /billing: while the external-payment fallback env var is set, link out to it;
 // once it is removed (PayArc live), the link is the in-app card form.
 const FALLBACK_PAYMENT_URL = process.env.NEXT_PUBLIC_PAYMENT_FALLBACK_URL ?? "";
 const PAYMENT_URL = FALLBACK_PAYMENT_URL || `${SITE_URL}/billing`;
 const PAYMENT_BLURB = FALLBACK_PAYMENT_URL
-  ? "It's a secure payment form through Subsplash, the church's giving platform. Once you've paid, you're all set — we'll confirm it on our end."
+  ? "It's a secure payment form through the institution's existing giving platform. Once you've paid, you're all set — we'll confirm it on our end."
   : "Sign in and pay securely by card on the Tuition &amp; Billing page. Your payment is confirmed instantly.";
 
 export async function sendPaymentLink(to: string, name: string): Promise<void> {

@@ -27,7 +27,7 @@ The whole price sheet is stored as editable data (`lib/pricing.ts`), like the
 application field-defs, so figures change in one file.
 
 **PayArc status (2026-07-22) — SUPERSEDED, see Update (2026-08-07):** PayArc
-reported the tokenization-gateway config fixed on Jul 8 (support ticket, for
+reported the tokenization-gateway config fixed on Jul 8 (for
 direct `/v1/tokens`), but our live spike Jul 22 **still 403s on hosted-fields
 `tokenizecustomercards`** — so embedded fields remain blocked in practice;
 **hosted checkout is the working rail.**
@@ -36,7 +36,7 @@ direct `/v1/tokens`), but our live spike Jul 22 **still 403s on hosted-fields
 **embedded/hosted card fields** are blocked
 — `get-iframe` returns 200 but `tokenizecustomercards` returns `403` for every
 card, because the sandbox merchant's **CNP/e-commerce tokenization gateway isn't
-routed/enabled** (processor support ticket; sandbox finding, where
+routed/enabled** (a processor-side configuration issue; sandbox finding, where
 direct `/v1/tokens` also 409s for all cards). **Hosted checkout works** on the
 same merchant (`createOrder → payment_form_url`, verified). So embedded fields are
 NOT viable now.
@@ -77,7 +77,7 @@ status-independent, per the ADR-011 lesson).
 
 **Credentials / merchant.** `PAYARC_MERCHANT_KEY` (secret) lives **only** in the
 Vercel server env — never `NEXT_PUBLIC_*`, never the browser. Dev/testing runs
-against the **processor sandbox**; **production requires the church's own
+against the **processor sandbox**; **production requires a
 PayArc merchant** — a business step, and the go-live
 gate. Config via env: `PAYARC_MERCHANT_KEY`, `PAYARC_API_BASE`
 (`testapi.payarc.net` vs prod), `PAYARC_WEBHOOK_SECRET`.
@@ -122,15 +122,14 @@ spike harness) and it's the better UX (in-app card entry, no redirect):
   (`testportal` vs `portal`). The UI offers embedded checkout when the Client ID
   is present; otherwise the "payment setup pending" banner shows.
 - **Was gated on PayArc (resolved 2026-07-28 — see Update below):** tokenization
-  403'd until the merchant's CNP gateway was enabled (support ticket) — the fields
+  403'd until the merchant's CNP gateway was enabled (processor-side configuration) — the fields
   *rendered* and the form was live, but a charge couldn't complete. Verified
   in-app 2026-07-22: the three PayArc iframes inject into `/billing`'s modal on
-  the dedicated project. Prod still needs the **church's own PayArc merchant**
-  (the agent).
+  the dedicated project. Prod still needs its own **production PayArc merchant**.
 
 ## Update (2026-08-07) — tokenization unblocked (2026-07-28)
 
-**PayArc has resolved the support ticket.** Root cause on their side was a **missed account
+**PayArc has resolved the issue.** Root cause on their side was a **missed account
 configuration** — the sandbox merchant's CNP/e-commerce tokenization gateway had
 never been routed. Since **2026-07-28** direct tokenization works in our sandbox,
 confirmed live end-to-end: **tokenize → authorize → capture → refund, all green.**
@@ -150,8 +149,7 @@ What this changes in this ADR:
 
 Caveats that still stand, unchanged:
 
-- **Prod still requires the church's own PayArc merchant** (boarded under the
-  agent) — the go-live gate, a business step, unaffected by this fix. That merchant
+- **Prod still requires its own production PayArc merchant** — the go-live gate, a business step, unaffected by this fix. That merchant
   will need its own CNP gateway confirmed before its first live charge.
 - **Webhooks are still unsigned** (no HMAC, no signing secret), so the re-fetch
   trust model and URL-path secret in the Decision above remain mandatory for the
@@ -161,15 +159,15 @@ Caveats that still stand, unchanged:
 ## Alternatives considered
 
 - **PayArc embedded fields now** — rejected *at the time* (2026-07-22): blocked by
-  PayArc (support ticket); would have shipped a non-working checkout. Kept as the future
-  upgrade. **No longer a live objection** — the support ticket was resolved and tokenization
+  a PayArc sandbox configuration issue; would have shipped a non-working checkout. Kept as the future
+  upgrade. **No longer a live objection** — the issue was resolved and tokenization
   has worked since 2026-07-28 (see Update 2026-08-07).
-- **Subsplash Giving** (the church already has it) — a "$99 Seminary Registration"
+- **An external giving platform** (one the institution may already use) — a "$99 Seminary Registration"
   fund is near-zero build, but payment lives outside the LMS (no automatic
   paid-status back to the student record without manual/API reconciliation).
-  Deferred to the owner's call; this ADR builds PayArc per his direction.
-- **Stripe** — cleaner DX, but the church's processing relationship is PayArc
-  (the agent); a second processor is avoidable.
+  Deferred; this ADR builds PayArc.
+- **Stripe** — cleaner DX, but PayArc is the processor this design integrates;
+  a second processor is avoidable.
 - **Trusting the webhook payload** — rejected: PayArc doesn't sign; authenticity
   can't be proven, so re-fetch is mandatory.
 
@@ -353,11 +351,10 @@ it still stands for the one-time rails, so a monthly plan can never be charged a
 a single $100 (or $1,200) hit; `deriveSubscription` is a separate derivation.
 
 **Production is unaffected until the merchant exists.** `NEXT_PUBLIC_PAYMENT_FALLBACK_URL`
-(the Subsplash stopgap) is set in prod and takes precedence over every embedded
+(the external giving-platform stopgap) is set in prod and takes precedence over every embedded
 rail, and `PAYARC_MONTHLY_PLAN_ID` is unset there — so monthly stays dark in
-production no matter what ships. Go-live order: board the church's merchant
-(the agent) → confirm its CNP gateway is routed (this recurs per merchant;
-the support ticket cost the sandbox merchant 20 days) → run
+production no matter what ships. Go-live order: board the production merchant → confirm its CNP gateway is routed (this recurs per merchant;
+the sandbox configuration issue cost 20 days) → run
 `scripts/payarc-create-monthly-plan.mjs` against it → set the PayArc env vars +
 `CRON_SECRET` → remove the fallback URL.
 

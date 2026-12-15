@@ -908,7 +908,7 @@ export async function attachApplicationDocument(input: {
 
 // ── staff: send the registration-fee payment link ────────────────────────────
 // One-click follow-up to an acceptance: emails the applicant a link to pay the
-// registration fee (/billing, or the Subsplash fallback if that env var is set) and stamps
+// registration fee (/billing, or the external-payment fallback if that env var is set) and stamps
 // answers.paymentLinkSentAt so the review page shows it went out.
 
 const paymentLinkSchema = z.object({ applicationId: z.uuid() });
