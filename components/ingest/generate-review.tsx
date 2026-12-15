@@ -25,11 +25,11 @@ import {
   draftQuizlets,
   draftGradedQuestions,
   createQuizletLesson,
-  acceptQuiz,
   draftWorksheet,
   acceptWorksheet,
-  type ClassifiedItem,
-} from "@/lib/actions/ingest";
+} from "@/lib/actions/ingest-assist";
+import { acceptQuiz } from "@/lib/actions/ingest-accept";
+import type { ClassifiedItem } from "@/lib/actions/ingest";
 import type { Worksheet } from "@/lib/curriculum/worksheet";
 import type { Quizlet } from "@/lib/editor/blocks";
 import type { ParsedQuestion } from "@/lib/quiz-paste-parser";

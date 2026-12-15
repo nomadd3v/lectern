@@ -3,13 +3,8 @@
 // (previews/title/author already in the ItemUi/ClassifiedItem) is what lands —
 // review-gating means the human-approved artifact is authoritative.
 
-import {
-  acceptSyllabus,
-  acceptQuiz,
-  acceptReading,
-  acceptLesson,
-  type ClassifiedItem,
-} from "@/lib/actions/ingest";
+import { acceptSyllabus, acceptQuiz, acceptReading, acceptLesson } from "@/lib/actions/ingest-accept";
+import type { ClassifiedItem } from "@/lib/actions/ingest";
 import type { ItemUi } from "@/components/ingest/review-card";
 
 type FileMeta = { mimeType: string; sizeBytes: number };

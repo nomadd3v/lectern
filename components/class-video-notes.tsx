@@ -15,7 +15,7 @@ import { GradedDraftReview } from "@/components/ingest/generate-review";
 import { runCondense } from "@/components/ingest/condense";
 import { composerUnsaved, useComposerUnsaved } from "@/lib/composer-unsaved";
 import { classVideoTranscript, saveStudyNotes } from "@/lib/actions/class-video";
-import { draftGradedQuestions } from "@/lib/actions/ingest";
+import { draftGradedQuestions } from "@/lib/actions/ingest-assist";
 import type { ParsedQuestion } from "@/lib/quiz-paste-parser";
 
 const POLL_MS = 15_000;

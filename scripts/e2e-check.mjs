@@ -1951,7 +1951,7 @@ for (const id of [
 }
 
 // --- authoring: import lanes  ---
-// The accept-lane server actions (lib/actions/ingest.ts) read cookies()
+// The accept-lane server actions (lib/actions/ingest-accept.ts) read cookies()
 // via next/headers, so — as with the rest of this file — they can't be invoked
 // from this bare script. We exercise the SAME PostgREST/RPC writes those
 // actions perform, on a fresh course, and assert the resulting DB state.
