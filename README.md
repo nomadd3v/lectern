@@ -82,6 +82,12 @@ per-account sign-in throttle (`lib/actions/auth.ts`), constant-time secret compa
 webhook routes. Known limitations: the CSP keeps `'unsafe-inline'` for scripts (Next's bootstrap), and the
 link-title fetcher has a documented DNS-rebinding window (staff-only).
 
+## Development history
+
+This public copy starts with a fresh history. The product was built in a private repository; this card is generated from that repository's git log (all branches) and GitHub's language stats on 2026-12-14.
+
+![Development history](docs/development-history.svg)
+
 ## Licence
 
 All rights reserved; source shown for portfolio review. See `LICENSE`.
