@@ -1,6 +1,6 @@
 "use client";
 
-// Ungraded in-lesson knowledge check (authoring-v2 P2.3, locked decision 4).
+// Ungraded in-lesson knowledge check (authoring).
 //
 // NEVER PERSISTS ANSWERS. This island records nothing: no fetch, no supabase,
 // no localStorage/sessionStorage, no cookies. Selection state is local React

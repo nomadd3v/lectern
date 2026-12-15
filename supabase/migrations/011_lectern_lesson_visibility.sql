@@ -1,10 +1,10 @@
 -- 011_lectern_lesson_visibility.sql
--- authoring-v2 Phase 2 (P2.9): per-lesson draft/published visibility.
+-- authoring: per-lesson draft/published visibility.
 -- published_at IS NULL  → draft: visible to course staff only.
 -- published_at NOT NULL → published: visible to everyone can_read_course
 --                         allows (enrolled, alumni, staff).
 --
--- Plan correction (noted per P0.3 protocol): the build plan wrote
+-- Plan correction (noted): the build plan wrote
 -- "not null default now()", but drafts are represented by NULL — the column
 -- is NULLABLE with default now(). Same backward-compat outcome the plan
 -- intended: existing rows backfill to now() (visible), and the currently

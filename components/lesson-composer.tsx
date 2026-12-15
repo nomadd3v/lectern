@@ -1,6 +1,6 @@
 "use client";
 
-// Authoring-v2 · P2.7 composer shell. Layout follows the accepted design
+// Lesson composer shell. Layout follows the accepted design
 // record's interactive spec (a design note (not included)
 // `vComposer`): a header row (back link, inline title, save indicator,
 // Edit/Student-view toggle) above a two-column grid — the editor on the left,

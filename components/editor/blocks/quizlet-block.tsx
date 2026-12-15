@@ -1,6 +1,6 @@
 "use client";
 
-// Quizlet block authoring (P2.6). Author 1–3 in-lesson knowledge-check
+// Quizlet block authoring. Author 1–3 in-lesson knowledge-check
 // questions: prompt, 2–6 options, a correct radio, optional explanation. Maps
 // EXACTLY to the `quizlet` Block (lib/editor serializes it to the `:::quizlet`
 // DSL). This NEVER touches quiz tables or the submit RPC — locked decision 4:

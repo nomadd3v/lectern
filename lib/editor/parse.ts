@@ -1,8 +1,8 @@
-// Authoring-v2 · parse (P2.2): markdown + directives → block model.
+// parse : markdown + directives → block model.
 // ---------------------------------------------------------------------------
 // Inverts serialize.ts and, critically, loads EVERY existing `content_md`
 // losslessly — legacy plain-markdown lessons predate the block editor and must
-// survive editing (build-plan §2, P2.2 row). Nothing is ever dropped: any
+// survive editing. Nothing is ever dropped: any
 // construct the block model doesn't structure falls back to a raw `markdown`
 // block that re-emits byte-for-byte.
 //

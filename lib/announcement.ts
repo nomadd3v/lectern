@@ -54,7 +54,7 @@ export function isExcludedAddress(email: string): boolean {
  *
  * Included: info-form leads, applicants (draft, submitted or accepted), approved students.
  * Excluded everywhere: suppressed/unsubscribed; any staff profile (admin or instructor, any
- * status); archived profiles (archived_at set); students whose enrolments are ALL dropped (the owners speak to them in person);
+ * status); archived profiles (archived_at set); students whose enrolments are ALL dropped (staff speak to them in person);
  * rejected applicants (a "now open to more students" note is not for someone we declined);
  * mark@example.test; lms-*user@example.test; @demo.example.test.
  */

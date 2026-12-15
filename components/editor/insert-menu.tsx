@@ -1,6 +1,6 @@
 "use client";
 
-// Insert menu (P2.4). The ＋ affordance between/after blocks and the target of
+// Insert menu. The ＋ affordance between/after blocks and the target of
 // the `/` command in an empty text block. Lists the authorable block types; each
 // entry is a factory producing a fresh Block. Preservation-only types
 // (markdown/htmlEmbed/unknownDirective) are intentionally NOT insertable — they
@@ -53,7 +53,7 @@ export function InsertMenu({
 }: {
   onPick: (make: () => Block) => void;
   onClose: () => void;
-  /** When present, an "Excerpt" entry opens the saved-excerpt picker (P3.5). */
+  /** When present, an "Excerpt" entry opens the saved-excerpt picker. */
   courseId?: string;
 }): React.ReactElement {
   const ref = useRef<HTMLDivElement>(null);

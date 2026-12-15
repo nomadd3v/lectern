@@ -8,7 +8,7 @@
 // any prior copy of these two courses (by title) before re-inserting.
 //
 //   node --env-file=.env.local scripts/seed-demo-course.mjs
-//   # or: direnv exec . node scripts/seed-demo-course.mjs   (uses SUPABASE_ACCESS_TOKEN)
+//   # or: direnv exec. node scripts/seed-demo-course.mjs   (uses SUPABASE_ACCESS_TOKEN)
 const PROJECT_REF = process.env.SUPABASE_PROJECT_REF;
 const token = process.env.SUPABASE_ACCESS_TOKEN;
 if (!token) {
@@ -388,7 +388,7 @@ Submit as text below, or upload a document. Bring a printed copy to class.$md$,
   ) returning id into v_thread;
   insert into lectern.discussion_replies (thread_id, author_id, body_md)
   values (v_thread, v_instr,
-    $md$I'm the owner. I hope to give you a method you actually use for the rest of your life. My hardest passage: Romans 9 — I still bring my questions to it every year.$md$);
+    $md$I'm the instructor. I hope to give you a method you actually use for the rest of your life. My hardest passage: Romans 9 — I still bring my questions to it every year.$md$);
   if v_student is not null then
     insert into lectern.discussion_replies (thread_id, author_id, body_md)
     values (v_thread, v_student,

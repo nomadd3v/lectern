@@ -68,7 +68,7 @@ function callFailedItem(intake: IntakeItem, message: string): ClassifiedItem {
 }
 
 /**
- * The Import tab (P3.3). Batch intake (multi-file + URL list) → PER-ITEM
+ * The Import tab. Batch intake (multi-file + URL list) → PER-ITEM
  * classify calls (each its own server invocation, so serverless duration caps
  * bound one document, not the batch) → a client-held review queue. Every item
  * is Accept/Skip-gated; NOTHING lands without an explicit accept (locked

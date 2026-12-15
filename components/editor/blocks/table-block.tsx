@@ -1,6 +1,6 @@
 "use client";
 
-// Table block (P2.5). Visual grid of editable cells → the `table` block's
+// Table block. Visual grid of editable cells → the `table` block's
 // rows[][] (rows[0] is the header). Cells are plain text inputs: serialize.ts
 // escapes any literal `|`, and inline emphasis in a cell is uncommon enough that
 // a Lexical instance per cell isn't worth the weight. +row / +col and per

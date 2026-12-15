@@ -1,6 +1,6 @@
-// Authoring-v2 · block model (P2.2)
+// block model 
 // ---------------------------------------------------------------------------
-// The document model for the hybrid WYSIWYG composer (ADR-006, GATE A: hand-
+// The document model for the hybrid WYSIWYG composer (ADR-006: hand-
 // rolled block shell + Lexical inline). Blocks are NOT Lexical nodes — a new
 // block type is a React component + a serialize/parse case, nothing more. The
 // inline typing layer stores its output as markdown fragments (`**bold**`,
@@ -9,7 +9,7 @@
 //
 // Storage format is markdown + directives in the existing `content_md` columns
 // (ADR-006 / build-plan §2 items 8–10). This file is engine-independent: it is
-// consumed by the editor shell (P2.4) and by serialize.ts / parse.ts.
+// consumed by the editor shell and by serialize.ts / parse.ts.
 
 /** A single in-lesson knowledge-check question (ungraded — build-plan §2.4). */
 export type Quizlet = {

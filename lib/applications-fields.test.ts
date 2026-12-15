@@ -28,7 +28,7 @@ describe("application questionnaire definition", () => {
   const REQUIRED = ["dob", "address", "city", "state", "zip", "phone", "enrollmentType"];
   const full = Object.fromEntries(REQUIRED.map((k) => [k, "x"]));
 
-  it("requires exactly the owner's set", () => {
+  it("requires exactly the agreed set", () => {
     expect(fields.filter((f) => f.required).map((f) => f.key).sort()).toEqual([...REQUIRED].sort());
   });
 

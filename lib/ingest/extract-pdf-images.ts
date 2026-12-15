@@ -10,7 +10,7 @@ import { MAX_BYTES } from "./url-guard";
  * PNGs per page — this filters decoration-sized fragments, dedupes repeated
  * art (print spreads reuse backgrounds/banners across pages) by content hash,
  * and caps the total. Mechanical only — no model involved (the "mechanical
- * ingest point", the owner 2026-07-20).
+ * ingest point", product decision 2026-07-20).
  */
 export type ExtractedPdfImage = {
   png: Buffer;
@@ -61,7 +61,7 @@ export async function extractPdfImages(buffer: Buffer): Promise<ExtractedPdfImag
     const info = await withTimeout(parser.getInfo(), PAGE_TIMEOUT_MS);
     const totalPages = info.total ?? 0;
 
-    // Phase 1 — scan every page (timeout-guarded), keeping the PER_PAGE_KEEP
+    // Pass 1: scan every page (timeout-guarded), keeping the PER_PAGE_KEEP
     // largest qualifying images per page, deduped by content hash.
     const seen = new Set<string>();
     const byPage: ExtractedPdfImage[][] = [];
@@ -90,7 +90,7 @@ export async function extractPdfImages(buffer: Buffer): Promise<ExtractedPdfImag
       if (keepers.length > 0) byPage.push(keepers.slice(0, PER_PAGE_KEEP));
     }
 
-    // Phase 2 — round-robin selection: every page's largest image first, then
+    // Pass 2: round-robin selection: every page's largest image first, then
     // second-largest, … until the cap. A long document gets whole-document
     // coverage instead of exhausting the cap on its first pages.
     const out: ExtractedPdfImage[] = [];

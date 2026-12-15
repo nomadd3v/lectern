@@ -1,6 +1,6 @@
 "use client";
 
-// Columns block (P2.5). Two slots side-by-side (stacks on mobile, mirroring the
+// Columns block. Two slots side-by-side (stacks on mobile, mirroring the
 // student grid in components/markdown.tsx). Each slot toggles text|image per the
 // ColSlot union. Image slots reuse the same browser→Storage upload rails as the
 // image block (no addFileAttachment) → `storage://` ref.

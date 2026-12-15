@@ -1,8 +1,8 @@
 "use client";
 
-// Authoring-v2 · inline markdown <-> Lexical bridge (P2.4/P2.5).
+// inline markdown <-> Lexical bridge.
 // ---------------------------------------------------------------------------
-// Ported and hardened from the GATE-A hybrid spike (proven throwaway on branch
+// Ported and hardened from the hybrid spike (proven throwaway on branch
 // worktree-agent-aa79ea8d4b4cb036f: app/spike/hybrid/lexical-inline.ts). This
 // is the whole "translate between our stored inline markdown and Lexical's node
 // tree" cost — the inline layer is a narrow, swappable md-in/md-out interface

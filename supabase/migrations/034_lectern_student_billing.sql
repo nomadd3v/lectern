@@ -1,6 +1,6 @@
 -- Student tuition classification — who gets the discount, decided by the office.
 --
--- the client's rule (relayed by the owner, 2026-09-14):
+-- the client's rule (relayed by product decision 2026-09-14):
 --   • Example MEMBER     — $25/mo off, but ONLY when auditing.
 --   • Example LEADERSHIP — $25/mo off, auditing OR taking the course for credit.
 --   • Plain AUDIT (non-member) — markable, but full price.

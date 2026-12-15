@@ -1,6 +1,6 @@
 "use client";
 
-// Image block (P2.5). REUSES the browser→Storage upload rails
+// Image block. REUSES the browser→Storage upload rails
 // (components/file-upload.tsx: createClient().storage.upload + materialPath +
 // STORAGE_BUCKET) but deliberately does NOT call addFileAttachment — an inline
 // image is a `storage://` ref inside the lesson body, not a lesson_attachments

@@ -2,7 +2,7 @@ import type { BadgeProps } from "@/components/ui/badge";
 
 /**
  * One vocabulary for course status everywhere staff see a badge —
- * teachers should never read the raw enum (plain-language sweep, P1.5).
+ * teachers should never read the raw enum (plain-language sweep).
  */
 export const courseStatusBadge: Record<
   string,

@@ -1,15 +1,15 @@
 "use server";
 
-// Authoring-v2 · Phase 3 · Ingestion classify + accept lanes (P3.3/P3.4).
+// Ingestion classify + accept lanes.
 // ---------------------------------------------------------------------------
 // Every export re-gates `requireCourseInstructor` and zod-validates its input,
-// per the repo mutation contract (CLAUDE.md). Nothing here lands content
+// per the repo mutation contract (ADR-002). Nothing here lands content
 // without an explicit instructor Accept in the review UI (locked decision 6):
 // the CLIENT holds the review state and calls the accept lanes with the exact
 // artifact the instructor reviewed — the human-approved artifact is
 // authoritative (we do NOT re-run the AI at accept time and second-guess them).
 //
-// AI is reached ONLY through getProvider() (GATE B open — the API lane is
+// AI is reached ONLY through getProvider() (the API lane is
 // metered, see ADR-007). Serialization is ONLY through lib/editor. Storage
 // paths are ONLY from lib/storage-paths. Soft-delete posture (ADR-002) is
 // untouched: no `.delete()` here.
@@ -1083,7 +1083,7 @@ export async function acceptLesson(input: {
   return { lessonId: data.id };
 }
 
-// ── AI-assist surfaces (P3.6, SIMULATED via getProvider) ─────────────────────
+// ── AI-assist surfaces ─────────────────────
 // Two review-gated draft flows launched from a reading/quiz review card:
 //  1. draftQuizlets → editable quizlet review → createQuizletLesson (a NEW draft
 //     lesson whose content_md is the serialized :::quizlet block).

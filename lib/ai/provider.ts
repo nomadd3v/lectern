@@ -1,12 +1,12 @@
-// Authoring-v2 · Phase 3 · AI provider interface (P3.1)
+// AI provider interface
 // ---------------------------------------------------------------------------
 // The single typed seam every AI-shaped ingestion feature calls (ADR-007,
-// build-plan §0). Consumers (P3.3 Import tab, P3.4 accept lanes, P3.6 AI-assist
+// design notes). Consumers (the Import tab, the accept lanes, the AI-assist
 // surfaces) call `getProvider()` and use `.provider` for the work and
 // `.simulated` to drive the "Simulated" UI badge. They never construct a
 // provider directly, so the badge and the behaviour can never disagree.
 //
-// GATE B: until the owner supplies an Anthropic key and says go, `getProvider()`
+// Until an Anthropic key is configured, `getProvider()`
 // hands back the deterministic `SimulatedProvider`. When the key is present the
 // same interface is served by `AnthropicProvider` (lib/ai/anthropic.ts, gated —
 // throws until built). Swapping providers is zero call-site change: the
@@ -60,7 +60,7 @@ export type SyllabusLesson = {
 export type StructuredSyllabus = { lessons: SyllabusLesson[] };
 
 // A quiz question is exactly `ParsedQuestion` — same shape the paste importer
-// (P1.9) produces and `addQuestionsBatch` (P1.4) consumes. `reasons` rides
+//  produces and `addQuestionsBatch`  consumes. `reasons` rides
 // along so the review UI can explain a low-confidence row; it is a superset of
 // the { prompt, kind, options, correctIndex } addQuestionsBatch needs.
 export type ExtractedQuestion = ParsedQuestion;
@@ -71,7 +71,7 @@ export type ExtractedQuiz = {
 };
 
 // Generated quizlets ARE `Quizlet` block payloads (lib/editor/blocks.ts) — the
-// same objects P3.6 drops into the composer's :::quizlet block, no mapping.
+// same objects the AI-assist lane drops into the composer's :::quizlet block, no mapping.
 export type GeneratedQuizlets = { quizlets: Quizlet[] };
 
 /**
@@ -114,11 +114,11 @@ export interface AiProvider {
 
 /**
  * Provider selection (the ONLY place `ANTHROPIC_API_KEY` is read, and only as a
- * presence check — GATE B). Order:
+ * presence check). Order:
  *   AI_PROVIDER=simulated  → SimulatedProvider (forced; demos/e2e)
  *   AI_PROVIDER=claude-cli → ClaudeCliProvider (real AI via the local `claude`
- *                            CLI on the owner's subscription — the first opened
- *                            GATE B lane, 2026-07-18; localhost only, prod
+ *                            CLI on the developer's subscription — the first opened
+ *                            live lane; localhost only, prod
  *                            keeps AI_PROVIDER=simulated until the API lane)
  *   key present            → AnthropicProvider (still a gated stub)
  *   otherwise              → SimulatedProvider

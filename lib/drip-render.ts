@@ -2,7 +2,7 @@ import type { DripStep } from "@/lib/drip";
 
 /**
  * Copy and HTML for the three drip emails. Pure (no env, no I/O) so the same code
- * renders the live mail, the unit tests and the HTML preview the owner approves.
+ * renders the live mail, the unit tests and the HTML preview a reviewer approves.
  *
  * Every fact below is lifted from the live site (app/page.tsx, app/apply/page.tsx,
  * app/program/page.tsx): Recorded from today ($175 per course), Live classes with Pastor Rivera from March 2027
@@ -90,7 +90,7 @@ export const WELCOME_COPY: DripCopy = {
 };
 
 /**
- * Sent once, a few hours after a quick start that is still a draft (the owner, 2026-12-07:
+ * Sent once, a few hours after a quick start that is still a draft (product decision, 2026-12-07:
  * "a reminder to finish"). The button is a fresh sign-in link straight back into the form.
  */
 export const FINISH_REMINDER_COPY: DripCopy = {

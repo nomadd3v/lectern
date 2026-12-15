@@ -8,7 +8,7 @@ import { priceSummary } from "@/lib/pricing";
  * (app/(app)/admin/applications/[id]) render from these definitions, so a field
  * add/rename/remove (e.g. wording edits) is a ONE-FILE change with no migration.
  *
- * the owner reviewed every field (2026-12-03). REQUIRED to submit: first name, last
+ * product review covered every field (2026-12-03). REQUIRED to submit: first name, last
  * name, email, date of birth, address, city, state, ZIP, mobile phone, enrollment
  * type, the agreement checkboxes and the e-signature. Everything else is
  * optional. References and Emergency Contact were removed.

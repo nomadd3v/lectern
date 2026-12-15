@@ -66,7 +66,7 @@ export function submissionPath(
 }
 
 /**
- * Intake staging path for the authoring "Import" tab (P3.2): uploaded docx/pdf
+ * Intake staging path for the authoring "Import" tab : uploaded docx/pdf
  * files land here browser→Storage, then the server reads them FROM Storage via
  * `readIngestFile` (never from a request body — Vercel body limit). The
  * `ingest/{courseId}/` prefix is the one the read helper validates against, so

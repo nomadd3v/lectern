@@ -70,7 +70,7 @@ export function QuickApply(): React.ReactElement {
           ))}
         </div>
       </fieldset>
-      {/* Submitting this form is the agreement to be contacted (the owner, 2026-12-05: "Everyone
+      {/* Submitting this form is the agreement to be contacted (product decision, 2026-12-05: "Everyone
           who filled out the quick form agreed to be contacted. That's the point of the form").
           A notice, not a checkbox. */}
       <p className="text-sm leading-snug text-foreground-soft">

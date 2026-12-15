@@ -38,14 +38,14 @@ import {
 
 /**
  * ClaudeCliProvider — real AI through the local `claude` CLI in headless
- * print mode (`claude -p --output-format json`), riding the owner's Claude
- * subscription instead of metered API billing. Opened by the owner 2026-07-18 as
- * the FIRST real lane of GATE B; the API lane lives in lib/ai/anthropic.ts.
+ * print mode (`claude -p --output-format json`), riding the developer's Claude
+ * subscription instead of metered API billing. Opened 2026-07-18 as
+ * the first live lane; the API lane lives in lib/ai/anthropic.ts.
  * Prompts, preprocessing, and output clamping are SHARED with that lane via
  * lib/ai/model-tasks.ts — this file owns only the CLI transport.
  *
  * SCOPE: works only where the `claude` binary + subscription login exist —
- * the owner's Mac (localhost dev). Prod/Vercel has no CLI: it runs the API lane
+ * the developer's Mac (localhost dev). Prod/Vercel has no CLI: it runs the API lane
  * (or simulated). Selection is `AI_PROVIDER=claude-cli`.
  *
  * Mechanics: prompt goes in via STDIN (no shell interpolation — args are a
@@ -61,7 +61,7 @@ const CLI_TIMEOUT_MS = 120_000;
 
 /**
  * The child `claude -p` is an AGENT fed untrusted document text, so it runs
- * caged (QA finding 2026-07-19, hardening approved by the owner 2026-07-19):
+ * caged (QA finding 2026-07-19, hardening approved 2026-07-19):
  * empty tool set (`--tools ""`), no user/project settings (`--setting-sources
  * ""` — kills the global auto permission mode and project MCP servers),
  * `--strict-mcp-config` belt-and-braces, and an empty tmp cwd so even a

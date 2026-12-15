@@ -1,9 +1,9 @@
-// Authoring-v2 · Phase 3 · Simulated AI provider (P3.1)
+// Simulated AI provider
 // ---------------------------------------------------------------------------
-// Deterministic, offline stand-in for the real AiProvider (GATE B). Same input
+// Deterministic, offline stand-in for the real AiProvider. Same input
 // → same output, always: no randomness, no Date, no network. It is not a dumb
 // stub — each method runs honest heuristics so the whole ingestion review flow
-// (P3.3/P3.4/P3.6) can be built and demoed with realistic shapes before the
+// (import, accept and AI-assist lanes) can be built and demoed with realistic shapes before the
 // real model is wired. The "this is simulated" fact is carried by the
 // `simulated` flag from getProvider(); nothing this file emits mentions it.
 //

@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
  * assignments, discussions). rehype-sanitize is non-negotiable: students and
  * instructors both author content.
  *
- * authoring-v2 (P2.3): extended with remark-directive + custom react-markdown
+ * authoring: extended with remark-directive + custom react-markdown
  * components for the block directives in ADR-006's serialization contract —
  * `:::callout`, `:::columns`/`::col`, `:::youtube`, `:::quizlet` — plus GFM
  * table styling and `storage://` image resolution. The directive transform and

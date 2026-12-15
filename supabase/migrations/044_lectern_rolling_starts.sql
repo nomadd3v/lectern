@@ -1,6 +1,6 @@
 -- 044_lectern_rolling_starts.sql
 -- Rolling starts. Students begin on ANY day
--- instead of a fixed term (the owner, 2026-12-01: "Anyone can start anytime, we just
+-- instead of a fixed term (product decision, 2026-12-01: "Anyone can start anytime, we just
 -- hold them a week to advancing to the second class"), and each student's lessons
 -- unlock week by week from their own start date. Pace is standard (1 lesson a week; also what NULL pace
 -- means once start_on is set) or intensive (2 a week). The unlock arithmetic lives in lib/pacing.ts, not in SQL.

@@ -1,6 +1,6 @@
 "use client";
 
-// Authoring-v2 · LessonEditor shell (P2.4 — the hybrid's block shell).
+// LessonEditor shell (the hybrid's block shell).
 // ---------------------------------------------------------------------------
 // Hand-rolled, app-owned block editor. parse(initialMd) → Block[] state → per
 // block editors → serialize() on every change. Blocks are NOT Lexical nodes;
@@ -9,7 +9,7 @@
 // law is e2e-enforced) — this file never emits markdown itself.
 //
 // Two consumption modes (like the old MarkdownEditor):
-//   • controlled — pass `onChange(md)`; the future composer (P2.7) autosaves.
+//   • controlled — pass `onChange(md)`; the future composer autosaves.
 //   • form-field — pass `name`; a hidden input carries the serialized markdown
 //     so it composes with a plain server-action <form> / AuthForm.
 //

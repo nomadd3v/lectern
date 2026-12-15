@@ -10,7 +10,7 @@ import { TENANT_KEY_HEADER, tenantKeyFromHost } from "@/lib/tenant-host";
 // render the app shell.
 
 export async function proxy(request: NextRequest) {
-  // The hidden /dev console was removed 2026-12-08 (ADR-015, the owner). Keep /dev a hard 404.
+  // The hidden /dev console was removed 2026-12-08 (ADR-015). Keep /dev a hard 404.
   if (request.nextUrl.pathname === "/dev" || request.nextUrl.pathname.startsWith("/dev/")) {
     return new NextResponse(null, { status: 404 });
   }

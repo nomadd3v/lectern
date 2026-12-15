@@ -1,6 +1,6 @@
 "use client";
 
-// Authoring-v2 · Phase 3 · Excerpt picker (P3.5).
+// Excerpt picker.
 // ---------------------------------------------------------------------------
 // Opened from the editor's ＋ insert menu. Fetches the course's saved excerpts
 // (listExcerpts server action) on open and inserts the chosen one as an

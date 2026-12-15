@@ -1,9 +1,9 @@
 "use client";
 
-// Authoring-v2 · Phase 3 · AI-assist review surfaces (P3.6, SIMULATED).
+// AI-assist review surfaces.
 // ---------------------------------------------------------------------------
 // Launched from a reading/quiz review card. Two review-gated draft flows, both
-// through getProvider() (SIMULATED until GATE B) and both badged "Simulated AI"
+// through getProvider() (SIMULATED until a live provider is configured) and both badged "Simulated AI"
 // when so:
 //   • Draft quizlets (readings) → editable quizlet review → a NEW draft lesson
 //     "Knowledge check: <title>" whose content_md serializes the accepted

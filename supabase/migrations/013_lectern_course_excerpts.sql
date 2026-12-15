@@ -1,5 +1,5 @@
 -- 013_lectern_course_excerpts.sql
--- APPLY PENDING APPROVAL — DO NOT APPLY without the owner's go (build-plan §4, P3.5).
+-- Review before applying: this migration has not been run against a production database.
 --
 -- Excerpt library (ADR-007): a per-course, STAFF-ONLY collection of short
 -- passages an instructor saves while importing readings, then drops into a

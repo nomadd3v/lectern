@@ -1,6 +1,6 @@
 "use client";
 
-// Quote block (P2.5). Multi-line inline editor styled to approximate the
+// Quote block. Multi-line inline editor styled to approximate the
 // student blockquote (components/markdown.tsx prose-lms). Enter is allowed;
 // serializeInline joins lines with `\n` and serialize.ts prefixes each with `> `.
 

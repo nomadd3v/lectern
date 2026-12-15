@@ -1,6 +1,6 @@
 "use client";
 
-// List block (P2.5). ul/ol toggle + add/remove items. Each item is a
+// List block. ul/ol toggle + add/remove items. Each item is a
 // single-line inline editor (inline bold/italic/link work; Enter is blocked so
 // no newline can demote the whole list to a raw markdown block — parse.ts
 // isSimpleList).

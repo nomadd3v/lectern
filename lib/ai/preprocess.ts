@@ -1,5 +1,5 @@
 /**
- * Deterministic local preprocessing for AI provider calls (the owner, 2026-07-19:
+ * Deterministic local preprocessing for AI provider calls (product decision, 2026-07-19:
  * "there's a lot we can pre-process before sending — really what Anthropic is
  * going to do is just read it and give us form and classification").
  *

@@ -35,7 +35,7 @@ export const metadata = { title: "Site map" };
  *   "live" — managed content (ADR-016): click the copy on the page and edit it.
  *   "app"  — authored in the LMS (lessons, resources, announcements…).
  *   "code" — labels and layout that ship in the code, or a page whose job is
- *            actions rather than wording; needs a change request to the owner.
+ *            actions rather than wording; needs a change request.
  */
 type Edit = "app" | "live" | "code";
 

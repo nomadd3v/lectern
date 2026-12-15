@@ -1,5 +1,5 @@
 -- 009_lectern_quiz_option_soft_delete.sql
--- authoring-v2 Phase 1 (quiz builder v2): instructors can now remove answer
+-- authoring (quiz builder v2): instructors can now remove answer
 -- options while editing a question. 003 deliberately gave quiz_options no
 -- deleted_at ("options live and die with their parent question"), which made
 -- true removal impossible — the interim app workaround was relabel-reuse with

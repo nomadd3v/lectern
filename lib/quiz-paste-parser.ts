@@ -1,5 +1,5 @@
 /**
- * Pure, unit-testable parser for the paste-a-quiz importer (P1.9).
+ * Pure, unit-testable parser for the paste-a-quiz importer.
  *
  * Ports the recognizer logic of `parseQuizText` from
  * a design note (not included) byte-for-byte (block splitting,

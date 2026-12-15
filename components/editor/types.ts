@@ -1,6 +1,6 @@
 "use client";
 
-// Authoring-v2 · shared editor context (P2.4/P2.5).
+// shared editor context.
 // ---------------------------------------------------------------------------
 // Threaded from LessonEditor down to every block editor. All fields optional so
 // the editor mounts in contexts that lack a real lesson (the dev harness) —

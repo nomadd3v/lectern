@@ -132,7 +132,7 @@ export default async function CourseHomePage({
       sub: "At least one lesson on the outline",
       done: hasLesson,
       // The composer instant-creates from the lessons list's "New lesson"
-      // button (no standalone /new form page since P2.7) — deep-link there.
+      // button (no standalone /new form page since the composer) — deep-link there.
       href: `/courses/${courseId}/manage/lessons`,
     },
     {

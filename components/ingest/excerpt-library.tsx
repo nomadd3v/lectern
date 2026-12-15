@@ -1,6 +1,6 @@
 "use client";
 
-// Authoring-v2 · Phase 3 · Saved-excerpts library (P3.5).
+// Saved-excerpts library.
 // ---------------------------------------------------------------------------
 // The Import tab's "Saved excerpts" section: list / add / edit / soft-delete a
 // course's excerpts (course_excerpts, migration 013 — staff-only). These are

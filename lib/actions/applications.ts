@@ -3,7 +3,7 @@
 /**
  * Seminary applications (ADR-011). Prospective students sign in via magic-link
  * (authenticated-but-pending), fill the form, and submit; admissions (ALL
- * STAFF since migration 027 — the owner, 2026-08-13) review and decide. Accept
+ * STAFF since migration 027 — product decision 2026-08-13) review and decide. Accept
  * flips profiles.status -> approved via the decide_application RPC (a plain
  * profiles UPDATE would trip protect_profile_fields for instructors).
  *
@@ -114,7 +114,7 @@ export async function startApplication(
 }
 
 // ── quickStartApplication ────────────────────────────────────────────────────
-// Public. The ad landing (the owner, 2026-11-11: ~100 ad clicks, zero starts — the
+// Public. The ad landing (product decision, 2026-11-11: ~100 ad clicks, zero starts — the
 // email-then-magic-link wall loses everyone inside the Facebook in-app browser).
 // Name/email/phone/start term are saved as a DRAFT application straight away so
 // admissions has the lead even if the visitor never finishes.
@@ -131,7 +131,7 @@ export async function startApplication(
 // ad funnel does not die at "check your inbox" (82% of sessions are in the Facebook
 // in-app browser, where the emailed link opens in another app). An email that
 // already has an account gets NO capability and no form: it is sent to a plain
-// "we emailed you a link" screen (the owner, 2026-12-03, ADR-024 update: this reveals
+// "we emailed you a link" screen (product decision, 2026-12-03, ADR-024 update: this reveals
 // that the email has an account, accepted because silently discarding a whole typed
 // application was judged worse; the rate limits below are the bound on enumeration).
 // The sign-in email goes out in every case. Per-IP and per-email rate limits guard

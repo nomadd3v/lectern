@@ -14,7 +14,7 @@
 -- API role. A wrong entry is corrected by a newer one. deleted_at exists for console-only
 -- cleanup; there is no soft_delete branch because nothing in the app removes these.
 --
--- ADDITIVE ONLY: one new table, touches no existing object. FILE ONLY until the owner approves it.
+-- ADDITIVE ONLY: one new table, touches no existing object. Review before applying to a production database.
 -- Rollback: supabase/rollback/051_lectern_pipeline_events.down.sql (holds only staff notes).
 
 begin;

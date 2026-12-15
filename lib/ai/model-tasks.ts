@@ -1,8 +1,8 @@
-// Shared model-task layer for the REAL AI lanes (GATE B).
+// Shared model-task layer for the real AI lanes.
 // ---------------------------------------------------------------------------
 // One source of truth for the four AiProvider tasks — prompt text, local
 // preprocessing, output clamping — parameterized by an `ask` transport so the
-// claude-cli lane (headless CLI on the owner's subscription, localhost) and the
+// claude-cli lane (headless CLI on the developer's subscription, localhost) and the
 // Anthropic API lane (metered SDK, prod) can never drift apart on prompts or
 // post-processing. A prompt fix lands in both lanes by construction (earned:
 // the 2026-07-19 sessions-as-titles fix would otherwise have needed doubling).

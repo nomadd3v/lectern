@@ -1,6 +1,6 @@
 "use client";
 
-// YouTube block (P2.5). Paste a URL → validate with getYouTubeId → optionally
+// YouTube block. Paste a URL → validate with getYouTubeId → optionally
 // autofill the title via fetchLinkMetadata (the existing staff-gated oEmbed
 // lookup — needs a courseId) → render the real student YouTubeEmbed preview.
 // Serialization only stores `url` (+ optional `title`); the embed src is rebuilt

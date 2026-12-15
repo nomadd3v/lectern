@@ -11,7 +11,7 @@ import { MAX_BYTES } from "./url-guard";
  * heuristics: join hard-wrapped lines within a block, treat blank lines and page
  * boundaries as paragraph breaks, and undo hyphenated line-break splits. Result
  * is plain markdown paragraphs (no headings inferred — that stays a reviewer/AI
- * job in the P3.3/P3.4 lanes).
+ * job in the ingest lanes).
  *
  * SECURITY (F9): a malformed/encrypted PDF returns a clean error, never crashes
  * the caller. Size-capped pre-parse; deeper parser-DoS hardening is noted as

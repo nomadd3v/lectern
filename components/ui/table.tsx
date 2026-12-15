@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Data table. Presentation contract (UI polish phase 2):
+ * Data table. Presentation contract (UI polish):
  *  - header band: uppercase 11.5px, tinted, `scope="col"` by default
  *  - body rows: 52px min height, hairline separators, no row shadow
  *  - `numeric` on a head/cell: right-aligned tabular figures

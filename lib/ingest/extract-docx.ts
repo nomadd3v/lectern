@@ -11,7 +11,7 @@ import { MAX_BYTES } from "./url-guard";
  *
  * SECURITY (security-review F9): mammoth's HTML is UNTRUSTED; this markdown is
  * not "safe to store" — it still passes the app's render-time `rehype-sanitize`
- * and the P3.4 accept-lane sanitize before becoming lesson content. A malformed
+ * and the accept-lane sanitize before becoming lesson content. A malformed
  * file returns a clean error, never crashes the caller. Zip-bomb / XXE hardening
  * of the underlying docx XML is NOT yet applied here — see the residual-risk
  * note in ADR-007; the size cap below is the only pre-parse bound today.

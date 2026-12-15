@@ -13,7 +13,7 @@ import { MAX_MARKDOWN_BYTES } from "./url-guard";
  * SECURITY NOTE: the markdown returned here is NOT "safe to store". It is
  * untrusted authored content that still passes through the app's existing
  * `rehype-sanitize` (default schema) at RENDER time and, per the ingest design,
- * through the P3.4 accept-lane's sanitize before it becomes lesson content.
+ * through the accept-lane's sanitize before it becomes lesson content.
  * Readability drops <script>/<style> as a side effect of article extraction;
  * we additionally strip a few dangerous elements defensively before turndown.
  * This is layered defense, not the primary boundary.

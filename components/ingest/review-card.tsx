@@ -458,7 +458,7 @@ export function ReviewCard({
           )}
 
           {/* Reading-lane: save passages from this reading to the excerpt
-              library (P3.5). Simple by design — paste a passage, no fancy
+              library . Simple by design — paste a passage, no fancy
               in-preview selection UI. */}
           {state.status !== "skipped" && type === "reading" && (
             <SavePassageAffordance
@@ -467,7 +467,7 @@ export function ReviewCard({
             />
           )}
 
-          {/* AI-assist surfaces (P3.6, SIMULATED): draft quizlets (readings) /
+          {/* AI-assist surfaces: draft quizlets (readings) /
               draft graded questions (readings + quizzes). Each lands in a
               review UI before anything is created. */}
           {state.status !== "skipped" &&

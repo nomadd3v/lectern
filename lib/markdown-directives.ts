@@ -1,6 +1,6 @@
 /**
- * Pure remark-directive transform + sanitize schema for the authoring-v2
- * student render path (P2.3). Extracted from `components/markdown.tsx` so the
+ * Pure remark-directive transform + sanitize schema for the authoring
+ * student render path. Extracted from `components/markdown.tsx` so the
  * exact shipped logic can be exercised headlessly by the e2e suite (no JSX).
  *
  * SECURITY (locked decision 12 / ADR-008): there is NO rehype-raw anywhere in

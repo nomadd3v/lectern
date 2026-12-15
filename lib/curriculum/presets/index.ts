@@ -1,5 +1,5 @@
 // Preset registry. Core code imports `CurriculumPreset` (types.ts) and the functions below, never an
-// individual preset. A module that owns its own presets would register them here (phase 2).
+// individual preset. A module that owns its own presets would register them here.
 import type { ActivityPlanEntry, ActivityType, CurriculumPreset } from "./types.ts";
 import { seminary } from "./seminary.ts";
 import { bibleCollege } from "./bible-college.ts";

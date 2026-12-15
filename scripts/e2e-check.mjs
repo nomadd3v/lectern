@@ -693,7 +693,7 @@ check(
   `status ${r.status}`
 );
 
-// --- authoring-v2 Phase 1 Track B ---
+// --- authoring track ---
 // Quiz builder v2 (lib/actions/quizzes.ts: updateQuestion, addQuestionsBatch,
 // reorderQuestions) + the paste-a-quiz parser (lib/quiz-paste-parser.ts).
 // The Next.js server actions themselves can't be invoked from this bare
@@ -705,7 +705,7 @@ check(
 
 r = await instr.post("courses", {
   title: "E2E: Track B quiz builder",
-  description: "Authoring-v2 Phase 1 Track B verification course.",
+  description: "Authoring Track B verification course.",
   instructor_id: instrAuth.id,
 });
 check("track-b creates course", r.status === 201);
@@ -946,7 +946,7 @@ for (const f of tbFixtures) {
   check(f.label, f.expect(rows), JSON.stringify(rows));
 }
 
-// --- authoring-v2 Phase 1 Track A ---
+// --- authoring track ---
 // This harness is REST/RPC-only (PostgREST + security-definer RPCs) — it
 // cannot invoke Next.js server actions directly. Each check below is a
 // black-box replica of the corresponding action's DB writes, asserting the
@@ -1297,7 +1297,7 @@ for (const id of [
   await admin.rpc("soft_delete", { p_kind: "course", p_id: id });
 }
 
-// --- authoring-v2 Phase 2: serialization (P2.2) ---
+// --- authoring: serialization  ---
 // Pure, self-contained (no network/db): imports lib/editor/{serialize,parse}.ts
 // directly — the same .ts-import pattern the Track B parser checks use above —
 // and exercises the block model ⇄ markdown+directives round-trip law (ADR-006).
@@ -1360,7 +1360,7 @@ for (const id of [
   // F1: youtube ALWAYS a closed container (unclosed swallows the next block).
   check("closed-youtube-container", md1.includes(':::youtube{url="https://youtube.com/watch?v=aqz-KE-bpKQ"}\n:::'));
 
-  // P2.5 contract-gap fix: youtube `title` (oEmbed autofill) must persist. The
+  // Contract-gap fix: youtube `title` (oEmbed autofill) must persist. The
   // block model carries `title?`, the authoring UI edits it, so serialize/parse
   // must round-trip it (was silently dropped). Title-less youtube stays bare.
   {
@@ -1448,7 +1448,7 @@ for (const id of [
   check("unknown-directive-roundtrips", serialize(parse(":::mystery{foo=bar}\nbody\n:::")) === ":::mystery{foo=bar}\nbody\n:::");
 }
 
-// --- authoring-v2 Phase 2: rendering (P2.3) ---
+// --- authoring: rendering  ---
 // Pure / import-based checks for the student-side directive render path
 // (components/markdown.tsx + lib/markdown-directives.ts + lib/quizlet-dsl.ts +
 // components/quizlet.tsx). No network — these exercise the EXACT shipped parser
@@ -1566,7 +1566,7 @@ for (const id of [
   );
 }
 
-// --- authoring-v2 Phase 2: composer visibility (P2.7) ---
+// --- authoring: composer visibility  ---
 // Exercises migration 011's published_at column against the LIVE REST/RLS
 // surface (lessons_select policy): NULL = draft (staff-only), non-null =
 // published. A row that omits published_at entirely (the currently-deployed
@@ -1674,9 +1674,9 @@ for (const id of [
   );
 }
 
-// --- authoring-v2 Phase 3: simulated provider (P3.1) ---
+// --- authoring: simulated provider  ---
 // Pure / no-network: the SimulatedProvider is deterministic canned logic, so it
-// is exercised by importing lib/ai/* directly (no db, like the P2.2 block).
+// is exercised by importing lib/ai/* directly (no db, like the block).
 // Determinism is exercised on the CONCRETE SimulatedProvider (not getProvider()
 // — which would hand back the throwing AnthropicProvider if ANTHROPIC_API_KEY
 // happens to be in the ambient env); getProvider() selection is checked
@@ -1706,7 +1706,7 @@ for (const id of [
   check("classify-quiz", (await p.classifyDocument({ text: QUIZ_DOC })).kind === "quiz");
   check("classify-reading", (await p.classifyDocument({ text: READING_DOC })).kind === "reading");
   check("classify-lesson", (await p.classifyDocument({ text: LESSON_DOC })).kind === "lesson");
-  // Rationale must never leak that this is simulated (build-plan §0 / P3.1).
+  // Rationale must never leak that this is simulated.
   {
     const kinds = await Promise.all(
       [SYLLABUS_DOC, QUIZ_DOC, READING_DOC, LESSON_DOC].map((t) => p.classifyDocument({ text: t })),
@@ -1802,7 +1802,7 @@ for (const id of [
     } catch {
       threw = true;
     }
-    check("gated-anthropic-provider-throws-before-GATE-B", threw);
+    check("gated-anthropic-provider-throws-without-key", threw);
     // Restore ambient env so no later run inherits the test values.
     if (savedKey === undefined) delete process.env.ANTHROPIC_API_KEY;
     else process.env.ANTHROPIC_API_KEY = savedKey;
@@ -1811,11 +1811,11 @@ for (const id of [
   }
 }
 
-// --- authoring-v2 Phase 3: ingest rails (P3.2) ---
+// --- authoring: ingest rails  ---
 // SSRF guard is verified as PURE FUNCTIONS (no dev server) — the resolve-then-
 // reject-forbidden posture must be checkable in isolation. The live-route gate
 // check (ingest-url-route-requires-staff) needs a running server and lands with
-// P3.3's checks.
+// the ingest checks.
 {
   // Forbidden ranges: loopback / metadata / RFC1918 / CGNAT / link-local / ULA,
   // incl. the ::ffff: v4-mapped bypass form.
@@ -1950,16 +1950,16 @@ for (const id of [
   );
 }
 
-// --- authoring-v2 Phase 3: import lanes (P3.4) ---
-// The P3.4 accept-lane server actions (lib/actions/ingest.ts) read cookies()
+// --- authoring: import lanes  ---
+// The accept-lane server actions (lib/actions/ingest.ts) read cookies()
 // via next/headers, so — as with the rest of this file — they can't be invoked
 // from this bare script. We exercise the SAME PostgREST/RPC writes those
 // actions perform, on a fresh course, and assert the resulting DB state.
 // serialize/parse are pure and imported directly (the lesson lane's normalizer).
 {
   r = await instr.post("courses", {
-    title: "E2E: Import lanes (P3.4)",
-    description: "Authoring-v2 Phase 3 ingestion accept-lane verification.",
+    title: "E2E: Import lanes ",
+    description: "Authoring ingestion accept-lane verification.",
     instructor_id: instrAuth.id,
   });
   check("import-lanes creates course", r.status === 201);
@@ -2203,11 +2203,11 @@ for (const id of [
   check("import-lanes soft-deletes its course", r.body === true, JSON.stringify(r.body));
 }
 
-// --- authoring-v2 Phase 3: excerpts + assists (P3.5/P3.6) ---
+// --- authoring: excerpts + assists  ---
 {
   // Pure, self-contained (no network/db): the SIMULATED provider's
   // generateQuizlets is deterministic, and the quizlets it emits round-trip
-  // losslessly through the :::quizlet serializer (the exact path P3.6's
+  // losslessly through the :::quizlet serializer (the exact path the AI-assist lane's
   // createQuizletLesson serializes with). Same input twice = deep-equal, and
   // serialize→parse→serialize is idempotent even with `"`, `—`, `…` in prompts.
   const reading = [
@@ -2256,8 +2256,8 @@ for (const id of [
     check("soft-delete-course-excerpt-branch", false, msg);
   } else {
     let r = await instr.post("courses", {
-      title: "E2E: Excerpts (P3.5)",
-      description: "Authoring-v2 Phase 3 excerpt-library verification.",
+      title: "E2E: Excerpts ",
+      description: "Authoring excerpt-library verification.",
       instructor_id: instrAuth.id,
     });
     const exCourseId = r.body?.[0]?.id;
@@ -2410,7 +2410,7 @@ for (const id of [
   check("requirement-flag-course-cleanup", r.body === true, JSON.stringify(r.body));
 }
 
-// --- authoring-v2 Phase 3: AI preprocessing (pure) ---
+// --- authoring: AI preprocessing (pure) ---
 // Deterministic local shrinking of provider inputs (lib/ai/preprocess.ts) +
 // the parser-first short-circuit in ClaudeCliProvider (no CLI spawn when the
 // paste-parser reads the document cleanly — provable here precisely because
@@ -2838,7 +2838,7 @@ for (const id of [
 // All stateless: the negative inserts violate RLS so no rows are created.
 {
   // Admissions is a whole-staff duty since migration 027 (reversed 017's
-  // instructor-PII wall, per the owner 2026-08-13): instructors CAN read.
+  // instructor-PII wall, per product decision 2026-08-13): instructors CAN read.
   let r = await instr.get("applications?select=id");
   check(
     "applications: instructor can read (staff admissions, 027)",

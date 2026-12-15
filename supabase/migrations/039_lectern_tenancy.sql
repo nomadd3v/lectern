@@ -1,5 +1,5 @@
 -- 039_lectern_tenancy.sql
--- the host platform integration, Phase 1 items 1.1 + 1.2 (a design note (not included)):
+-- the host platform integration (design note not included):
 -- the LMS becomes multi-tenant IN PLACE. Everything existing is backfilled to the
 -- Example tenant, so live behaviour for lms.example.edu is unchanged.
 --
@@ -21,7 +21,7 @@
 --    role test, but every row it could touch in tenant B fails tenant_isolation and
 --    every definer function filters by current_tenant_id().
 --  * One auth.users row = one profile = one tenant (one email cannot hold accounts in
---    two tenants on this Supabase project). Revisit at Phase 2 (shared Host auth).
+--    two tenants on this Supabase project). Revisit when shared host auth lands.
 --  * ADR-002: no DELETE grants are added. tenants has no app write path at all.
 --  * Column-add uses `ADD COLUMN ... NOT NULL DEFAULT <const>`: metadata-only on PG11+,
 --    so no table rewrite, no row triggers fire (updated_at is NOT bumped) and live

@@ -1,7 +1,7 @@
 -- 033 — Public course catalog for approved members.
 --
 -- Until now a student saw only the courses they were enrolled in (008's
--- courses_select: published AND is_enrolled). the owner, 2026-09-14: students
+-- courses_select: published AND is_enrolled). product decision 2026-09-14: students
 -- should be able to browse EVERY published course and read its syllabus —
 -- so they can decide what to take next — without being enrolled in it.
 --

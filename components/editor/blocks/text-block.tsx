@@ -1,6 +1,6 @@
 "use client";
 
-// Text + heading blocks (P2.5). Both use the Lexical inline editor. Headings are
+// Text + heading blocks. Both use the Lexical inline editor. Headings are
 // single-line (Enter blocked — round-trip correctness, see inline-editor.tsx)
 // and carry a level select (H1/H2/H3) that swaps the block type in place.
 

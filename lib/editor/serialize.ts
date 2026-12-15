@@ -1,4 +1,4 @@
-// Authoring-v2 · serialize (P2.2): block model → markdown + directives.
+// serialize : block model → markdown + directives.
 // ---------------------------------------------------------------------------
 // Direct string building (the mockup's proven serialize direction), inverted by
 // parse.ts. Storage stays markdown + directives in `content_md`; NO HTML is

@@ -1,6 +1,6 @@
 "use client";
 
-// Authoring-v2 · inline typing surface (P2.4 — the hybrid's Lexical layer).
+// Inline typing surface (the hybrid's Lexical layer).
 // ---------------------------------------------------------------------------
 // A minimal Lexical instance (RichText + History + Link) that reads and writes
 // inline markdown via components/editor/inline-md.ts. Used inside every text-ish
@@ -409,7 +409,7 @@ export function InlineEditor({
               const { md, dropped } = serializeInline();
               // singleLine fields must never carry a newline (a multi-line PASTE
               // would otherwise reintroduce one that KEY_ENTER can't catch — and
-              // a `\n` in a heading/list-item breaks the P2.2 round-trip law).
+              // a `\n` in a heading/list-item breaks the round-trip law).
               onChange(singleLine ? md.replace(/\s*\n\s*/g, " ").trim() : md);
               onDropped?.(dropped);
             });

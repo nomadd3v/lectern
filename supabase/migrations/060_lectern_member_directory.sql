@@ -1,5 +1,5 @@
 -- 060_lectern_member_directory.sql
--- Step 1 of 2 of the profiles PII fix (QA sweep 2026-12-10, the owner: "Hide from
+-- Step 1 of 2 of the profiles PII fix (QA sweep 2026-12-10, product decision: "Hide from
 -- non-staff"). Adds a name-only directory of approved members so students keep
 -- seeing names/avatars (instructor lines, discussion and announcement authors)
 -- once 061 stops non-staff reading other people's profiles rows (and so their

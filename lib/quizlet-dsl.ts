@@ -1,5 +1,5 @@
 /**
- * Pure parser for the bespoke `:::quizlet` DSL body (authoring-v2 P2.3).
+ * Pure parser for the bespoke `:::quizlet` DSL body (authoring).
  *
  * Locked decision 4 + ADR-006 fix F3: quizlet questions are an UNGRADED,
  * in-lesson knowledge check whose payload lives INLINE in lesson markdown.

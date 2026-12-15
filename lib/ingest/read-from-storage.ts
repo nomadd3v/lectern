@@ -11,7 +11,7 @@ import { STORAGE_BUCKET } from "@/lib/storage-paths";
  *
  * Path safety: the path MUST live under this course's ingest prefix exactly —
  * `ingest/{courseId}/…` — and contain no `..` traversal segment. Combined with
- * Storage RLS (the `ingest/` read policy lands with P3.3's upload rails; until
+ * Storage RLS (the `ingest/` read policy lands with the upload rails; until
  * then this download is authorized only for staff sessions that can already
  * read the object), this keeps one course from reading another's intake.
  */

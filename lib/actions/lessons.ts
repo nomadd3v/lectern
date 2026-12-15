@@ -56,7 +56,7 @@ export async function createLesson(
 }
 
 /**
- * Instant-create for the P2.7 composer: inserts a hidden ("Untitled lesson",
+ * Instant-create for the composer: inserts a hidden ("Untitled lesson",
  * published_at null) row and redirects straight into the composer — no
  * intermediate "new lesson" form. Mirrors createLesson's server-assigned
  * sort_order (append to the end).
@@ -93,7 +93,7 @@ const autosaveSchema = z.object({
   courseId: z.uuid(),
   lessonId: z.uuid(),
   title: z.string().trim().min(1, "Title is required").optional(),
-  // sectionTitle isn't in the P2.7 spec's literal signature, but section
+  // sectionTitle isn't in the spec's literal signature, but section
   // headers are still a real, user-visible field (lesson-outline.tsx, the
   // student syllabus groups on it) — createDraftLesson leaves it null and
   // there is no other editor for it, so the composer routes it through the

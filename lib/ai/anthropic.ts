@@ -1,11 +1,10 @@
-// Authoring-v2 · Phase 3 · Anthropic API provider (GATE B — OPENED 2026-07-19,
-// the owner approved; built per the claude-api skill).
+// Anthropic API provider (live provider).
 // ---------------------------------------------------------------------------
 // The metered Messages-API lane. Prompts, preprocessing, and output clamping
 // are SHARED with the claude-cli lane via lib/ai/model-tasks.ts — this file
 // owns only the SDK transport. Selection: `getProvider()` returns this class
 // when ANTHROPIC_API_KEY is set and AI_PROVIDER is neither "simulated" nor
-// "claude-cli" (i.e. prod runs AI_PROVIDER=anthropic; the owner's Mac keeps the
+// "claude-cli" (i.e. prod runs AI_PROVIDER=anthropic; the developer's Mac keeps the
 // subscription CLI lane).
 //
 // Model: claude-sonnet-5 — deliberately matches the CLI lane's `--model

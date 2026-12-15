@@ -1,6 +1,6 @@
 "use client";
 
-// Callout block (P2.5). Variant select (note/tip/warning) + inline body. The
+// Callout block. Variant select (note/tip/warning) + inline body. The
 // wrapper styling mirrors CALLOUT_STYLES in components/markdown.tsx so the
 // author sees a faithful approximation of the student render.
 

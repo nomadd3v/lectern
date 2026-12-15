@@ -1,7 +1,7 @@
 -- 012_lectern_ingest_storage.sql
 -- APPLY PENDING APPROVAL (orchestrator applies)
 --
--- Storage policies for the authoring "Import" tab intake prefix (P3.2/P3.3):
+-- Storage policies for the authoring "Import" tab intake prefix :
 --   ingest/{course_id}/{ts}-{filename}   (lib/storage-paths.ts → ingestPath)
 -- Files land browser→Storage here, then the server reads them FROM Storage via
 -- lib/ingest/read-from-storage.ts (readIngestFile validates the same

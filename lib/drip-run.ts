@@ -156,7 +156,7 @@ export function supabaseStore(tenantId: string): DripStore {
     }));
   }
 
-  // Every quick-start lead: sending that form is the agreement to be contacted (the owner,
+  // Every quick-start lead: sending that form is the agreement to be contacted (product decision,
   // 2026-12-05), including the few from before the form said so. Only drafts: a submitted
   // application ends the drip anyway.
   async function quickStartLeads(from: Date, to: Date): Promise<Lead[]> {

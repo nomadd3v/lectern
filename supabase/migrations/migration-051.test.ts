@@ -6,7 +6,7 @@ const sql = readFileSync(new URL("./051_lectern_pipeline_events.sql", import.met
 const down = readFileSync(new URL("../rollback/051_lectern_pipeline_events.down.sql", import.meta.url), "utf8");
 const code = sql.replace(/^--.*$/gm, "");
 
-describe("migration 051 pipeline_events (written, applied only with the owner's go)", () => {
+describe("migration 051 pipeline_events (review before applying)", () => {
   it("creates exactly one table with the five kinds and lower-case emails", () => {
     expect(code.match(/create table /g)).toHaveLength(1);
     expect(code).toContain("kind in ('contacted', 'note', 'apply_link_sent', 'lead_archived', 'lead_restored')");

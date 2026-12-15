@@ -13,7 +13,7 @@ const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "u
  * New Testament Survey. Every place the site states these must agree.
  */
 describe("course load copy", () => {
-  it("the core programme is five courses in the owner's order, 16 weeks each", () => {
+  it("the core programme is five courses in the agreed order, 16 weeks each", () => {
     expect(CORE_PROGRAMME.map((c) => c.title)).toEqual([
       "Hermeneutics",
       "Homiletics",

@@ -1,5 +1,5 @@
 -- 061_lectern_profiles_pii_staff_only.sql
--- Step 2 of 2 of the profiles PII fix (QA sweep 2026-12-10, the owner: "Hide from
+-- Step 2 of 2 of the profiles PII fix (QA sweep 2026-12-10, product decision: "Hide from
 -- non-staff"). Until now profiles_select let ANY approved member read every
 -- approved profile row, email included (clause from 001, carried into 028). A
 -- student JWT could list every classmate's and instructor's email via PostgREST.

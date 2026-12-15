@@ -4,7 +4,7 @@
 // editor is client-interactive (Lexical needs a DOM), so there is no value in
 // server-rendering it; splitting it out keeps Lexical (~88 KB gz) off the
 // initial payload of pages that only sometimes mount the composer. Consumers
-// (the P2.7 composer, the dev harness) import THIS, not lesson-editor directly.
+// (the composer, the dev harness) import THIS, not lesson-editor directly.
 //
 // Next 16: `next/dynamic` with `ssr:false` is only valid inside a Client
 // Component — hence this wrapper.

@@ -1,5 +1,5 @@
 // Client-side accept dispatcher: maps a reviewed item + its chosen type to the
-// matching P3.4 accept-lane server action. The instructor-reviewed artifact
+// matching accept-lane server action. The instructor-reviewed artifact
 // (previews/title/author already in the ItemUi/ClassifiedItem) is what lands —
 // review-gating means the human-approved artifact is authoritative.
 
